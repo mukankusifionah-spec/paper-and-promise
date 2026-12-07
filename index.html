@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Paper & Promise — elegant digital invitations and bespoke invitation websites.">
+  <title>Paper & Promise | Every occasion deserves a beautiful beginning</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--ivory:#F4EFE6;--sage:#34483C;--gold:#B49A70;--ink:#33312E;--muted:#77736c;--line:#ddd5c8;--white:#fffdf9}
+    *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:var(--ivory);color:var(--ink);font-family:"DM Sans",sans-serif}
+    a{color:inherit;text-decoration:none} button{font:inherit}
+    .topline{height:5px;background:var(--sage)}
+    header{position:sticky;top:0;z-index:10;background:rgba(244,239,230,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+    .nav{max-width:1160px;margin:auto;padding:17px 26px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{font-family:"Cormorant Garamond",serif;font-size:29px;letter-spacing:.07em;color:var(--sage);white-space:nowrap}
+    .brand small{display:block;font:9px "DM Sans",sans-serif;letter-spacing:.19em;text-align:center;color:var(--gold);margin-top:-3px}
+    .links{display:flex;align-items:center;gap:27px;font-size:12px;letter-spacing:.04em}
+    .links a:hover{color:var(--gold)} .nav-cta,.btn{background:var(--sage);color:white;padding:13px 19px;border:1px solid var(--sage);font-size:11px;letter-spacing:.1em;text-transform:uppercase;display:inline-block;cursor:pointer}
+    .nav-cta:hover,.btn:hover{background:#26382e}
+    .menu{display:none;background:none;border:0;color:var(--sage);font-size:25px}
+    .hero{max-width:1160px;margin:auto;padding:76px 26px 78px;display:grid;grid-template-columns:1.02fr .98fr;gap:65px;align-items:center}
+    .eyebrow{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:700}
+    h1,h2,h3{font-family:"Cormorant Garamond",serif;font-weight:500}
+    h1{font-size:clamp(48px,6vw,76px);line-height:.98;color:var(--sage);margin:20px 0}
+    .hero p{font-size:14px;line-height:1.9;color:#68645d;max-width:440px}
+    .hero-actions{display:flex;gap:13px;align-items:center;margin-top:28px;flex-wrap:wrap}
+    .btn-outline{padding:13px 19px;border:1px solid var(--gold);color:var(--sage);font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+    .hero-art{min-height:420px;position:relative;display:grid;place-items:center}
+    .paper-frame{width:min(100%,430px);height:410px;border:1px solid #c9b99e;background:linear-gradient(145deg,#e9e0d1,#f8f4ec 48%,#e5ddcf);padding:22px;box-shadow:18px 20px 0 rgba(52,72,60,.08);transform:rotate(2deg)}
+    .paper-inner{height:100%;border:1px solid rgba(180,154,112,.75);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;background:rgba(255,253,249,.35)}
+    .paper-inner .monogram{font-family:"Cormorant Garamond",serif;color:var(--gold);font-size:24px;letter-spacing:.2em}
+    .paper-inner .rule{width:55px;height:1px;background:var(--gold);margin:19px}
+    .paper-inner strong{font:500 36px/1.05 "Cormorant Garamond",serif;color:var(--sage)}
+    .paper-inner span{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:#827966;margin-top:17px}
+    .paper-inner em{font:italic 17px "Cormorant Garamond",serif;color:var(--gold);margin-top:25px}
+    .seal{position:absolute;bottom:22px;right:8px;width:74px;height:74px;border-radius:50%;background:var(--sage);color:#f7f1e7;display:grid;place-items:center;font:italic 22px "Cormorant Garamond",serif;box-shadow:0 8px 20px #34483c30}
+    section{padding:76px 26px}.section-inner{max-width:1100px;margin:auto}.center{text-align:center}.section-title{font-size:clamp(36px,4vw,49px);color:var(--sage);margin:12px 0}.intro{font-size:13px;line-height:1.8;color:var(--muted);max-width:580px;margin:0 auto}
+    .services{background:var(--white)}.service-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:42px}
+    .service{border:1px solid var(--line);padding:34px;background:#fbf8f2;min-height:230px}.service .num{font:italic 20px "Cormorant Garamond",serif;color:var(--gold)}.service h3{font-size:30px;color:var(--sage);margin:15px 0 8px}.service p{font-size:12px;line-height:1.8;color:var(--muted)}
+    .catalogue{background:var(--ivory)}.filters{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:30px 0}.filter{background:transparent;border:1px solid var(--line);padding:9px 14px;color:var(--muted);font-size:10px;cursor:pointer}.filter.active,.filter:hover{background:var(--sage);border-color:var(--sage);color:white}
+    .empty{max-width:700px;margin:0 auto;border:1px dashed #cbbfae;padding:42px 25px;text-align:center;background:#f8f4ed}.empty h3{font-size:28px;color:var(--sage);margin:0 0 8px}.empty p{font-size:12px;line-height:1.8;color:var(--muted);margin:0}
+    .steps{background:var(--sage);color:#f7f2e9}.steps .section-title{color:#f7f2e9}.steps .eyebrow{color:#d1b88e}.step-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:42px}.step{border-top:1px solid #8a988e;padding-top:18px}.step b{font:italic 22px "Cormorant Garamond",serif;color:#d1b88e}.step h3{font-size:26px;margin:10px 0}.step p{font-size:12px;line-height:1.8;color:#d4d8d2}
+    .custom{background:var(--white)}.custom-box{max-width:850px;margin:auto;border:1px solid var(--line);padding:45px;text-align:center}
+    .faq-list{max-width:760px;margin:35px auto 0;text-align:left}.faq-item{padding:18px 0;border-bottom:1px solid var(--line)}.faq-item h3{font-size:22px;color:var(--sage);margin:0 0 6px}.faq-item p{font-size:12px;line-height:1.8;color:var(--muted);margin:0}
+    footer{background:#26382e;color:#eee8dc;padding:40px 26px}.footer-inner{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}.footer-brand{font:29px "Cormorant Garamond",serif;letter-spacing:.08em}.footer-note{font-size:10px;color:#c6c8bf;line-height:1.8}
+    @media(max-width:760px){.links{display:none;position:absolute;top:68px;left:0;right:0;background:var(--ivory);padding:22px 26px;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}.links.open{display:flex}.menu{display:block}.nav-cta{display:none}.hero{grid-template-columns:1fr;gap:25px;padding-top:54px}.hero-art{min-height:340px}.paper-frame{height:330px}.service-grid,.step-grid{grid-template-columns:1fr}.custom-box{padding:30px 20px}section{padding:58px 20px}}
+  </style>
+</head>
+<body>
+  <div class="topline"></div>
+  <header><nav class="nav">
+    <a class="brand" href="#home">PAPER &amp; PROMISE<small>INVITATIONS WITH MEANING</small></a>
+    <button class="menu" id="menuBtn" aria-label="Open menu">☰</button>
+    <div class="links" id="navLinks"><a href="#home">HOME</a><a href="#services">SERVICES</a><a href="#designs">EXPLORE DESIGNS</a><a href="#process">HOW IT WORKS</a><a href="#contact">CONTACT</a></div>
+    <a class="nav-cta" href="#designs">Explore designs</a>
+  </nav></header>
+  <main>
+    <section class="hero" id="home">
+      <div><div class="eyebrow">Thoughtfully made for your moments</div>
+        <h1>Every occasion deserves a beautiful beginning.</h1>
+        <p>Meaningful celebrations start with an invitation. Discover elegant digital invitation cards and beautifully considered invitation websites, created to make your occasion feel unmistakably yours.</p>
+        <div class="hero-actions"><a class="btn" href="#designs">Explore the collection</a><a class="btn-outline" href="#custom">Request a custom design</a></div>
+      </div>
+      <div class="hero-art" aria-label="Decorative invitation stationery illustration"><div class="paper-frame"><div class="paper-inner"><div class="monogram">P &amp; P</div><div class="rule"></div><strong>A moment<br>to remember</strong><span>an invitation to celebrate</span><em>With love, always</em></div></div><div class="seal">P&amp;P</div></div>
+    </section>
+    <section class="services" id="services"><div class="section-inner center"><div class="eyebrow">The art of inviting</div><h2 class="section-title">Beautifully presented. Made personal.</h2><p class="intro">Whether you want a shareable digital card or an invitation experience your guests can explore, we help you set the tone for a celebration worth remembering.</p>
+      <div class="service-grid"><article class="service"><div class="num">01 / Digital cards</div><h3>Digital Invitation Cards</h3><p>Elegant, personalised invitation designs ready to share with family and friends through WhatsApp and other digital platforms.</p></article><article class="service"><div class="num">02 / Interactive experiences</div><h3>Invitation Websites</h3><p>A dedicated event page that can bring together your celebration details, venue information, RSVP and other thoughtful touches.</p></article></div>
+    </div></section>
+    <section class="catalogue" id="designs"><div class="section-inner center"><div class="eyebrow">Find your invitation</div><h2 class="section-title">Explore the collection</h2><p class="intro">Browse by occasion and discover a style that feels right for your celebration. Our catalogue will display the designs added to the studio.</p>
+      <div class="filters" id="filters"><button class="filter active" data-category="All">All occasions</button><button class="filter" data-category="Weddings">Weddings</button><button class="filter" data-category="Kukyala & Introductions">Kukyala &amp; Introductions</button><button class="filter" data-category="Birthdays">Birthdays</button><button class="filter" data-category="Graduations">Graduations</button><button class="filter" data-category="Baby Showers">Baby Showers</button><button class="filter" data-category="Anniversaries">Anniversaries</button></div>
+      <div class="empty"><h3>Your next favourite design is on its way.</h3><p>The invitation collection will appear here as designs are added through the private studio dashboard. No sample designs are being used as real products.</p></div>
+    </div></section>
+    <section class="steps" id="process"><div class="section-inner"><div class="center"><div class="eyebrow">A simple process</div><h2 class="section-title">From inspiration to invitation.</h2><p class="intro" style="color:#d4d8d2">A thoughtful, personal process from the first idea to the final design.</p></div><div class="step-grid"><article class="step"><b>01</b><h3>Explore</h3><p>Browse invitation styles or share the vision you have in mind.</p></article><article class="step"><b>02</b><h3>Personalise</h3><p>We work with you to add your event details and refine the design.</p></article><article class="step"><b>03</b><h3>Share</h3><p>Receive your finished invitation, ready to send to your guests.</p></article></div></div></section>
+    <section class="custom" id="custom"><div class="custom-box"><div class="eyebrow">Something uniquely yours</div><h2 class="section-title">Have a design in mind?</h2><p class="intro">Tell us about your occasion, your preferred style and any inspiration you would like us to consider. We would love to hear what you are imagining.</p><div style="margin-top:25px"><a class="btn" href="#contact">Make an enquiry</a></div></div></section>
+    <section id="contact"><div class="section-inner center"><div class="eyebrow">A few helpful answers</div><h2 class="section-title">Frequently asked questions</h2><div class="faq-list"><div class="faq-item"><h3>Can I request a design that is not in the collection?</h3><p>Yes. Custom design requests are welcome. Share your ideas and references so we can understand the look you have in mind.</p></div><div class="faq-item"><h3>What is the difference between a digital card and an invitation website?</h3><p>A digital card is a shareable invitation image or file. An invitation website is a dedicated web page for your event and can include interactive details.</p></div><div class="faq-item"><h3>How do I place an order?</h3><p>Choose a design or send a custom enquiry. We will discuss your event details, personalisation and pricing with you.</p></div></div></div></section>
+  </main>
+  <footer><div class="footer-inner"><div><div class="footer-brand">PAPER &amp; PROMISE</div><div class="footer-note">Every occasion deserves a beautiful beginning.</div></div><div class="footer-note" id="contact-note">Thoughtfully designed invitations for meaningful moments.<br>Contact details will be added before launch.</div><div class="footer-note">© <span id="year"></span> Paper &amp; Promise</div></div></footer>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const menuBtn=document.getElementById('menuBtn'), navLinks=document.getElementById('navLinks');
+    menuBtn.addEventListener('click',()=>navLinks.classList.toggle('open'));
+    navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navLinks.classList.remove('open')));
+    document.querySelectorAll('.filter').forEach(btn=>btn.addEventListener('click',()=>{
+      document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+    }));
+  </script>
+</body>
+</html>
